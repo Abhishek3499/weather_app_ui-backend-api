@@ -17,6 +17,8 @@ class WeatherAnimation extends StatelessWidget {
   final double width;
   final double height;
 
+  static final Map<String, LottieComposition> cache = {};
+
   @override
   Widget build(BuildContext context) {
     final asset = WeatherCodeHelper.animationAssetForCode(
@@ -24,12 +26,24 @@ class WeatherAnimation extends StatelessWidget {
       isNight: isNight,
     );
 
+    final cached = cache[asset];
+    if (cached != null) {
+      return Lottie(
+        composition: cached,
+        width: width,
+        height: height,
+        fit: BoxFit.contain,
+        repeat: true,
+      );
+    }
+
     return Lottie.asset(
       asset,
       width: width,
       height: height,
       fit: BoxFit.contain,
       repeat: true,
+      onLoaded: (composition) => cache[asset] = composition,
     );
   }
 }

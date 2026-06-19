@@ -1,10 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 
 import 'screens/home_screen.dart';
+import 'widgets/weather_animation.dart';
 
-void main() {
+const _allAnimations = [
+  'assets/animations/sunny.json',
+  'assets/animations/night.json',
+  'assets/animations/cloudy.json',
+  'assets/animations/rainy.json',
+  'assets/animations/snowy.json',
+  'assets/animations/stormy.json',
+  'assets/animations/foggy.json',
+];
+
+Future<void> _preloadAnimations() async {
+  for (final asset in _allAnimations) {
+    if (!WeatherAnimation.cache.containsKey(asset)) {
+      final composition = await AssetLottie(asset).load();
+      WeatherAnimation.cache[asset] = composition;
+    }
+  }
+}
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -12,6 +33,7 @@ void main() {
       statusBarIconBrightness: Brightness.light,
     ),
   );
+  _preloadAnimations(); // fire and forget — loads in background
   runApp(const WeatherApp());
 }
 

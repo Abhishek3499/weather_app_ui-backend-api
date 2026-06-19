@@ -61,58 +61,53 @@ class _DayRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dayName = isToday
-        ? 'Today'
-        : DateFormat('EEE').format(day.date);
-    final isNight = WeatherCodeHelper.isNightHour(12);
+    final dayName = isToday ? 'Today' : DateFormat('EEE').format(day.date);
 
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: isToday
-                ? Colors.white.withValues(alpha: 0.05)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 56,
-                child: Text(
-                  dayName,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            color: isToday ? Colors.white.withValues(alpha: 0.05) : Colors.transparent,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 56,
+                  child: Text(
+                    dayName,
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
+                    ),
                   ),
                 ),
-              ),
-              WeatherAnimation(
-                weatherCode: day.weatherCode,
-                isNight: isNight,
-                width: 32,
-                height: 32,
-              ),
-              const Spacer(),
-              Text(
-                '${day.maxTemp.round()}°',
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                WeatherAnimation(
+                  weatherCode: day.weatherCode,
+                  isNight: false,
+                  width: 32,
+                  height: 32,
                 ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                '${day.minTemp.round()}°',
-                style: GoogleFonts.poppins(
-                  color: Colors.white.withValues(alpha: 0.5),
-                  fontSize: 16,
+                const Spacer(),
+                Text(
+                  '${day.maxTemp.round()}°',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Text(
+                  '${day.minTemp.round()}°',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white.withValues(alpha: 0.5),
+                    fontSize: 16,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         if (showDivider)
